@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <meta name="description" content="Acesse todos os Templates Avee Player com vídeo e download. Templates completos para edição de vídeos musicais.">
-    <meta name="keywords" content="avee player, template, visualizer, vídeo, download, terabox">
-    <meta name="author" content="Template Collection">
+    <meta name="description" content="Site em manutenção. Em breve, novo layout com ainda mais templates Avee Player.">
+    <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#6C63FF">
-    <title>Template Collection | Avee Player</title>
+    <title>Em Manutenção | Template Collection</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
@@ -38,52 +37,43 @@
         .container {
             position: relative;
             z-index: 2;
-            max-width: 1400px;
+            max-width: 900px;
             margin: 0 auto;
             padding: 2rem;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-        }
-
-        .header {
+            justify-content: center;
+            align-items: center;
             text-align: center;
-            padding: 3rem 0 2rem;
-            animation: fadeInDown 0.8s ease;
         }
 
-        .logo {
-            display: inline-flex;
+        .maintenance-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 3rem 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            animation: fadeInUp 0.8s ease;
+            width: 100%;
+        }
+
+        .icon-wrapper {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, rgba(108,99,255,0.2), rgba(255,101,132,0.2));
+            border-radius: 50%;
+            display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            background: rgba(255,255,255,0.05);
-            backdrop-filter: blur(10px);
-            padding: 0.8rem 2rem;
-            border-radius: 80px;
-            border: 1px solid rgba(255,255,255,0.1);
-            margin-bottom: 2rem;
+            border: 2px solid rgba(108,99,255,0.5);
         }
 
-        .logo-icon {
-            font-size: 2.2rem;
-        }
-
-        .logo-text {
-            font-size: 1.8rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #fff 0%, #6C63FF 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .logo-badge {
-            background: linear-gradient(135deg, #6C63FF, #FF6584);
-            padding: 0.3rem 0.8rem;
-            border-radius: 40px;
-            font-size: 0.7rem;
-            font-weight: 600;
+        .icon-wrapper i {
+            font-size: 4rem;
+            color: #6C63FF;
+            animation: pulse 2s infinite;
         }
 
         h1 {
@@ -97,229 +87,143 @@
         }
 
         .subtitle {
-            font-size: 1rem;
+            font-size: 1.1rem;
             color: rgba(255,255,255,0.7);
-            max-width: 700px;
-            margin: 0 auto;
+            margin-bottom: 2rem;
+            line-height: 1.5;
         }
 
-        .stats-section {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 2rem;
-            margin: 2rem 0;
-            padding: 1.5rem;
-            background: rgba(255,255,255,0.03);
-            border-radius: 48px;
-            border: 1px solid rgba(255,255,255,0.05);
+        .progress-container {
+            max-width: 400px;
+            margin: 2rem auto;
         }
 
-        .stat-item {
-            text-align: center;
-            flex: 1;
-            min-width: 100px;
-        }
-
-        .stat-number {
-            font-size: 2rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #6C63FF, #FF6584);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .stat-label {
-            font-size: 0.8rem;
-            color: rgba(255,255,255,0.6);
-        }
-
-        .search-container {
-            max-width: 500px;
-            margin: 0 auto 2rem;
+        .progress-bar {
             width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
         }
 
-        .search-box {
-            display: flex;
-            gap: 10px;
-            background: rgba(255,255,255,0.05);
-            border-radius: 50px;
-            padding: 5px 5px 5px 20px;
-            border: 1px solid rgba(255,255,255,0.1);
-            transition: all 0.3s;
+        .progress-fill {
+            width: 68%;
+            height: 100%;
+            background: linear-gradient(90deg, #6C63FF, #FF6584);
+            border-radius: 10px;
+            animation: loading 2s ease-in-out infinite alternate;
         }
 
-        .search-box:focus-within {
-            border-color: #6C63FF;
-            box-shadow: 0 0 20px rgba(108,99,255,0.2);
-        }
-
-        .search-box input {
-            flex: 1;
-            background: transparent;
-            border: none;
-            color: white;
-            font-size: 1rem;
-            outline: none;
-            padding: 12px 0;
-        }
-
-        .search-box input::placeholder {
+        .progress-text {
+            font-size: 0.8rem;
             color: rgba(255,255,255,0.5);
         }
 
-        .search-box button {
-            background: linear-gradient(135deg, #6C63FF, #FF6584);
-            border: none;
-            border-radius: 50px;
-            padding: 0 20px;
-            color: white;
-            cursor: pointer;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-
-        .search-box button:hover {
-            transform: scale(1.02);
-            filter: brightness(1.05);
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 1.5rem;
             margin: 2rem 0;
         }
 
-        .card {
-            background: rgba(255,255,255,0.05);
-            backdrop-filter: blur(20px);
-            border-radius: 20px;
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.1);
-            transition: all 0.3s ease;
-            cursor: pointer;
+        .info-item {
+            background: rgba(255,255,255,0.03);
+            padding: 1rem 1.5rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.05);
         }
 
-        .card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(108,99,255,0.5);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        .info-item i {
+            color: #6C63FF;
+            margin-right: 8px;
         }
 
-        .card-thumbnail {
-            position: relative;
-            aspect-ratio: 16/9;
-            overflow: hidden;
-            background: #000;
+        .info-item span {
+            font-size: 0.9rem;
         }
 
-        .card-thumbnail img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s;
-        }
-
-        .card:hover .card-thumbnail img {
-            transform: scale(1.05);
-        }
-
-        .play-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.4);
+        .social-links {
             display: flex;
-            align-items: center;
             justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s;
+            gap: 1rem;
+            margin: 2rem 0 1rem;
         }
 
-        .card:hover .play-overlay {
-            opacity: 1;
-        }
-
-        .play-btn {
-            width: 60px;
-            height: 60px;
-            background: rgba(108,99,255,0.9);
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.05);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 24px;
             color: white;
-            transition: transform 0.2s;
-        }
-
-        .play-btn:hover {
-            transform: scale(1.1);
-            background: #6C63FF;
-        }
-
-        .card-info {
-            padding: 1rem;
-        }
-
-        .card-title {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .card-number {
-            font-size: 0.75rem;
-            color: rgba(255,255,255,0.5);
-            margin-bottom: 0.75rem;
-        }
-
-        .download-buttons {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 0.75rem;
-        }
-
-        .btn-download {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            font-weight: 600;
             text-decoration: none;
-            transition: all 0.2s;
-            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .social-link:hover {
+            background: #6C63FF;
+            transform: translateY(-3px);
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(0,0,0,0.3);
+            border-radius: 16px;
+            padding: 0.8rem 1.2rem;
+            min-width: 70px;
+        }
+
+        .countdown-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #6C63FF;
+        }
+
+        .countdown-label {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .btn-notify {
+            background: linear-gradient(135deg, #6C63FF, #FF6584);
             border: none;
-        }
-
-        .btn-download-1 {
-            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            padding: 14px 32px;
+            border-radius: 50px;
             color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 1rem;
         }
 
-        .btn-download-2 {
-            background: linear-gradient(135deg, #FF6584, #e54d6d);
-            color: white;
+        .btn-notify:hover {
+            transform: scale(1.02);
+            filter: brightness(1.05);
         }
 
-        .btn-download-1:hover, .btn-download-2:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.1);
+        .footer {
+            margin-top: 3rem;
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.4);
         }
 
-        /* MODAL - ABERTURA DIRETA NO YOUTUBE */
+        /* Modal de notificação */
         .modal {
             display: none;
             position: fixed;
@@ -327,7 +231,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.95);
+            background: rgba(0,0,0,0.9);
             z-index: 10000;
             align-items: center;
             justify-content: center;
@@ -340,179 +244,55 @@
 
         .modal-content {
             background: #1a1a2e;
-            border-radius: 20px;
-            max-width: 90%;
-            width: 550px;
-            overflow: hidden;
-            border: 1px solid #6C63FF;
-            text-align: center;
-        }
-
-        .modal-header {
-            padding: 1.5rem;
-            background: linear-gradient(135deg, #6C63FF, #FF6584);
-        }
-
-        .modal-header h3 {
-            font-size: 1.2rem;
-            font-weight: 600;
-        }
-
-        .modal-body {
+            border-radius: 24px;
+            max-width: 400px;
+            width: 90%;
             padding: 2rem;
+            text-align: center;
+            border: 1px solid #6C63FF;
         }
 
-        .modal-body i {
-            font-size: 4rem;
-            color: #FF0000;
+        .modal-content h3 {
             margin-bottom: 1rem;
-            display: block;
         }
 
-        .modal-body p {
-            margin-bottom: 1.5rem;
-            color: rgba(255,255,255,0.8);
-            line-height: 1.5;
-        }
-
-        .btn-assistir {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background: #ff0000;
-            color: white;
-            padding: 14px 28px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1rem;
-            transition: all 0.2s;
-            margin-bottom: 1rem;
+        .modal-content input {
             width: 100%;
-        }
-
-        .btn-assistir:hover {
-            transform: scale(1.02);
-            background: #cc0000;
-        }
-
-        .modal-close-btn {
+            padding: 12px 16px;
             background: rgba(255,255,255,0.1);
             border: 1px solid rgba(255,255,255,0.2);
-            color: white;
-            padding: 10px 20px;
             border-radius: 50px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            transition: 0.2s;
-            width: 100%;
-        }
-
-        .modal-close-btn:hover {
-            background: rgba(255,255,255,0.2);
-        }
-
-        .modal-buttons {
-            padding: 1rem;
-            display: flex;
-            gap: 0.75rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .theme-toggle {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 50px;
-            padding: 12px 18px;
-            cursor: pointer;
-            z-index: 1000;
-            display: flex;
-            gap: 8px;
-            font-size: 14px;
-            font-weight: 600;
             color: white;
-            transition: 0.2s;
+            margin: 1rem 0;
+            outline: none;
         }
 
-        .theme-toggle:hover {
-            background: rgba(108,99,255,0.3);
+        .modal-content input:focus {
             border-color: #6C63FF;
         }
 
-        body.light {
-            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
         }
 
-        body.light .card {
-            background: rgba(255,255,255,0.9);
-            backdrop-filter: blur(0);
-            border: 1px solid #ddd;
+        .modal-btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
         }
 
-        body.light .card-title,
-        body.light h1 {
-            color: #1a1a2e;
-        }
-
-        body.light .stat-number,
-        body.light .logo-text {
+        .modal-btn-primary {
             background: linear-gradient(135deg, #6C63FF, #FF6584);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: white;
         }
 
-        body.light .search-box {
-            background: white;
-            border-color: #ddd;
-        }
-
-        body.light .search-box input {
-            color: #333;
-        }
-
-        body.light .search-box input::placeholder {
-            color: #999;
-        }
-
-        body.light .modal-content {
-            background: #f0f0f0;
-        }
-
-        body.light .modal-body p {
-            color: #333;
-        }
-
-        .footer {
-            text-align: center;
-            padding: 2rem;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            color: rgba(255,255,255,0.5);
-            font-size: 0.8rem;
-            margin-top: 2rem;
-        }
-
-        body.light .footer {
-            border-top-color: #ddd;
-            color: #999;
-        }
-
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .modal-btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
         }
 
         @keyframes fadeInUp {
@@ -526,325 +306,249 @@
             }
         }
 
-        .card {
-            animation: fadeInUp 0.5s ease backwards;
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes loading {
+            0% { width: 45%; }
+            100% { width: 85%; }
         }
 
         @media (max-width: 768px) {
-            .container {
-                padding: 1rem;
+            .maintenance-card {
+                padding: 2rem 1.5rem;
             }
             h1 {
                 font-size: 1.8rem;
             }
-            .logo-text {
+            .countdown-item {
+                padding: 0.5rem 0.8rem;
+                min-width: 55px;
+            }
+            .countdown-number {
                 font-size: 1.2rem;
             }
-            .grid {
-                grid-template-columns: 1fr;
-                gap: 1rem;
+            .info-item span {
+                font-size: 0.75rem;
             }
-            .stats-section {
-                gap: 1rem;
-            }
-            .stat-number {
-                font-size: 1.5rem;
-            }
-            .modal-buttons {
-                flex-direction: column;
-            }
-            .modal-content {
-                width: 90%;
-            }
-        }
-
-        .loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #0f0c29;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            transition: opacity 0.5s;
-        }
-
-        .loader.hidden {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .loader-spinner {
-            width: 50px;
-            height: 50px;
-            border: 3px solid rgba(108,99,255,0.3);
-            border-top-color: #6C63FF;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
 
-<div class="loader" id="loader">
-    <div class="loader-spinner"></div>
-</div>
-
 <div id="particles-js"></div>
 
 <div class="container">
-    <div class="header">
-        <div class="logo">
-            <span class="logo-icon">🎵</span>
-            <span class="logo-text">Template Collection</span>
-            <span class="logo-badge">Avee Player</span>
+    <div class="maintenance-card">
+        <div class="icon-wrapper">
+            <i class="fas fa-tools"></i>
         </div>
-        <h1>Templates Avee Player</h1>
-        <p class="subtitle">Os melhores templates para edição de vídeos musicais. Baixe, assista e crie conteúdos incríveis.</p>
-    </div>
+        
+        <h1>Em Manutenção</h1>
+        <p class="subtitle">
+            Estamos trabalhando em um novo layout incrível com ainda mais templates.<br>
+            O site estará de volta em breve com novidades!
+        </p>
 
-    <div class="stats-section">
-        <div class="stat-item">
-            <div class="stat-number" id="total-count">0</div>
-            <div class="stat-label">Templates</div>
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="progress-text">Progresso da reforma: 68%</div>
         </div>
-        <div class="stat-item">
-            <div class="stat-number">🎬</div>
-            <div class="stat-label">Efeitos</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-number">🎵</div>
-            <div class="stat-label">Pronto música</div>
-        </div>
-    </div>
 
-    <div class="search-container">
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Buscar template por nome...">
-            <button><i class="fas fa-search"></i></button>
+        <div class="countdown" id="countdown">
+            <div class="countdown-item">
+                <div class="countdown-number" id="days">00</div>
+                <div class="countdown-label">Dias</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="hours">00</div>
+                <div class="countdown-label">Horas</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="minutes">00</div>
+                <div class="countdown-label">Minutos</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="seconds">00</div>
+                <div class="countdown-label">Segundos</div>
+            </div>
         </div>
-    </div>
 
-    <div class="grid" id="visualizerGrid"></div>
+        <div class="info-grid">
+            <div class="info-item">
+                <i class="fas fa-palette"></i>
+                <span>Novo Design</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-plus-circle"></i>
+                <span>+50 Templates</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-rocket"></i>
+                <span>Mais Velocidade</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-mobile-alt"></i>
+                <span>100% Responsivo</span>
+            </div>
+        </div>
 
-    <div class="footer">
-        <p>© 2025 Template Collection | Todos os templates são de propriedade de seus criadores</p>
-        <p style="margin-top: 0.5rem; font-size: 0.7rem;">Clique no card para assistir ao vídeo | Download disponível em duas opções</p>
+        <button class="btn-notify" id="notifyBtn">
+            <i class="fas fa-bell"></i> Me avise quando voltar
+        </button>
+
+        <div class="social-links">
+            <a href="#" class="social-link" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-link" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a href="#" class="social-link" target="_blank"><i class="fab fa-discord"></i></a>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 Template Collection | Em breve, tudo novo por aqui!</p>
+            <p style="margin-top: 0.5rem;">Aguardem, vai valer a pena ✨</p>
+        </div>
     </div>
 </div>
 
-<!-- MODAL - ABERTURA DIRETA NO YOUTUBE -->
-<div class="modal" id="videoModal">
+<!-- Modal de notificação -->
+<div class="modal" id="notifyModal">
     <div class="modal-content">
-        <div class="modal-header">
-            <h3 id="modalTitle">Template</h3>
+        <i class="fas fa-envelope" style="font-size: 3rem; color: #6C63FF; margin-bottom: 1rem;"></i>
+        <h3>Receba aviso de retorno</h3>
+        <p style="color: rgba(255,255,255,0.7); margin-bottom: 1rem;">Deixe seu e-mail e avisaremos assim que o site voltar com o novo layout!</p>
+        <input type="email" id="notifyEmail" placeholder="Seu melhor e-mail" autocomplete="email">
+        <div class="modal-buttons">
+            <button class="modal-btn modal-btn-primary" id="confirmNotify">Confirmar</button>
+            <button class="modal-btn modal-btn-secondary" id="closeModalBtn">Fechar</button>
         </div>
-        <div class="modal-body">
-            <i class="fab fa-youtube"></i>
-            <p>Clique no botão abaixo para assistir ao vídeo no YouTube</p>
-            <a href="#" id="youtubeWatchLink" class="btn-assistir" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-youtube"></i> Assistir no YouTube
-            </a>
-            <button class="modal-close-btn" onclick="closeModal()">Fechar</button>
-        </div>
-        <div class="modal-buttons" id="modalButtons"></div>
     </div>
-</div>
-
-<div class="theme-toggle" onclick="toggleTheme()">
-    <i class="fas fa-sun"></i>
-    <i class="fas fa-moon"></i>
-    <span>Tema</span>
 </div>
 
 <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
 <script>
     (function() {
-        // ==================== DADOS ====================
-        const templates = [
-            { id: 1, title: "Template Avee Player (Mural)", videoId: "rBOc15_Ecbk", download1: "https://1024terabox.com/s/1YyWeQStXttyfHeAHIjXtoA", download2: "https://fir3.net/PrECA" },
-            { id: 2, title: "Template Avee Player (Linos)", videoId: "U7RIf2kOwjA", download1: "https://1024terabox.com/s/1BMkOHRQQjhqQr1okvWFnuQ", download2: "https://fir3.net/toUq8CKb" },
-            { id: 3, title: "Template Avee Player (Tribal Mix)", videoId: "wyP8stq7-x4", download1: "https://1024terabox.com/s/1QdpYnAQUpSqxVHHNhE0rqw", download2: "https://fir3.net/6tcd5L" },
-            { id: 4, title: "Template Avee Player (Veon Classic)", videoId: "vfzsHYk7sgo", download1: "https://1024terabox.com/s/1yahHIfDujwSLfwRIojd5dw", download2: "https://fir3.net/rQQ8dBVbP2" },
-            { id: 5, title: "Template Avee Player (Corel)", videoId: "WWLbJkK6obs", download1: "https://1024terabox.com/s/12zphoO92oJVtqAn7vD0ehQ", download2: "https://fir3.net/FDEqMafI" },
-            { id: 6, title: "Template Avee Player (Floral)", videoId: "HSM-bVsSHAs", download1: "https://1024terabox.com/s/19fAtheznALZab1UwhNEyrg", download2: "https://fir3.net/rU2kyBqILJ" },
-            { id: 7, title: "Template Avee Player (Bike)", videoId: "QCFxxnxFpyA", download1: "https://1024terabox.com/s/1HDslM1DiLsAgdpwOfkCcQw", download2: "https://fir3.net/cmM7R6Wi" },
-            { id: 8, title: "Template Avee Player (Lapso)", videoId: "ICtIqjN8rlY", download1: "https://1024terabox.com/s/11NFW_fCQ9qW-C5tWMm2KPQ", download2: "https://fir3.net/ekvAbp9" },
-            { id: 9, title: "Template Avee Player (GdSon)", videoId: "uOr1EgOxoRs", download1: "https://1024terabox.com/s/1wTyTHYTnMujoXacyw0e_5A", download2: "https://fir3.net/6Y9SZAwpb5" },
-            { id: 10, title: "Template Avee Player (Flack)", videoId: "xuclbF-j8lA", download1: "https://1024terabox.com/s/18Ea1pTAgq1MlVURWAxvNBw", download2: "https://fir3.net/VqNyQfOs" },
-            { id: 11, title: "Template Avee Player (VMs)", videoId: "W0h32XwnUxM", download1: "https://1024terabox.com/s/1_1Sh5zlDqd3W_BMxy1V75g", download2: "https://fir3.net/BLuhjZ3GOk" },
-            { id: 12, title: "Template Avee Player (Plínio)", videoId: "JObVc4iZiUE", download1: "https://1024terabox.com/s/1_espVqBDHCLjnn5Hu2htog", download2: "https://fir3.net/0OMcm" },
-            { id: 13, title: "Template Avee Player (VMs)", videoId: "sKyHrO9XS9w", download1: "https://1024terabox.com/s/1Wm6u4H69ZmS6ptN0z_Mutw", download2: "https://fir3.net/addYq3aY" },
-            { id: 14, title: "Template Avee Player (Trian)", videoId: "n0LPwN5paa4", download1: "https://1024terabox.com/s/1zQDV7bLw3bLHfMeXQYBUKA", download2: "https://fir3.net/AR2N0" },
-            { id: 15, title: "Template Avee Player (Person)", videoId: "4cwbRdZ0HkA", download1: "https://1024terabox.com/s/1p0IYMTTzzVlhKggKW5pBRw", download2: "https://fir3.net/22C9F" },
-            { id: 16, title: "Template Avee Player (Nature-Ret)", videoId: "6Xbl3oHtOxw", download1: "https://1024terabox.com/s/1RVfPguJr2Xzx1RVyu5y2WQ", download2: "https://fir3.net/HFCv" },
-            { id: 17, title: "Template Avee Player (Ross)", videoId: "EFYhXVdD4y4", download1: "https://1024terabox.com/s/1zFMUXLE_-ucJy7vK50hzFA", download2: "https://fir3.net/yvwnPeuoiN" },
-            { id: 18, title: "Template Avee Player (Vesper)", videoId: "XfXQdnvGQBM", download1: "https://1024terabox.com/s/1ldzjd-WQNkh2vnkd2L7H-g", download2: "https://fir3.net/PRD4QAM4as" },
-            { id: 19, title: "Template Avee Player (Vampir)", videoId: "2mQumjuBJxA", download1: "https://1024terabox.com/s/19iUpNZ6FgxfU4XdkrNvc0Q", download2: "https://fir3.net/9V0d" },
-            { id: 20, title: "Template Avee Player (Brill)", videoId: "FssOI1QntnU", download1: "https://1024terabox.com/s/1fr7IfFAzZYo06AkaqDR5WQ", download2: "https://4br.me/0jAya" },
-            { id: 21, title: "Template Avee Player (Never)", videoId: "Z5EMGrrt4qA", download1: "https://1024terabox.com/s/1l5xiR39Aeqkl8qI_zn6g-Q", download2: "https://4br.me/MdRV" },
-            { id: 22, title: "Template Avee Player (Disky)", videoId: "6JCZK88ipS8", download1: "https://1024terabox.com/s/1v2gUlKPIWaLdbZMk0_dVow", download2: "https://4br.me/ruAy8qmr" },
-            { id: 23, title: "Template Avee Player (Clek)", videoId: "etmM0WrlyYg", download1: "https://1024terabox.com/s/1PzoJPdflN8u_-_GszsFXMQ", download2: "https://4br.me/AtWQtQ" },
-            { id: 24, title: "Template Avee Player (Lenda)", videoId: "2I7PwT9e5lk", download1: "https://1024terabox.com/s/1pgS_CLBcTYz8cGS-mnHvXg", download2: "https://4br.me/bVehrSM" },
-            { id: 25, title: "Template Avee Player (Lend City)", videoId: "1ot1IGdBWJ8", download1: "https://1024terabox.com/s/17d3UEy2h-mGi7kXKrF_wgw", download2: "https://4br.me/bQs3" },
-            { id: 26, title: "Template Avee Player (Temp Y)", videoId: "jFkX-4oHg_Q", download1: "https://1024terabox.com/s/1G8KhkmDOShg1jOnmWCCcBA", download2: "https://4br.me/dwBr" },
-            { id: 27, title: "Template Avee Player (Montari)", videoId: "Oxstkd5Cw28", download1: "https://1024terabox.com/s/1cT6dGz86_XPEPbkEjKKJhQ", download2: "https://4br.me/WieMqO5" },
-            { id: 28, title: "Template Avee Player (Flex Star)", videoId: "vfY6qBx_Mro", download1: "https://1024terabox.com/s/1x7FVEsQFmNaNBw7DOyMC1g", download2: "https://4br.me/manADK" },
-            { id: 29, title: "Template Avee Player (Cubi)", videoId: "EV12u530H5o", download1: "https://1024terabox.com/s/14HRusR2tWV04Y2n7-Z9FDw", download2: "https://4br.me/61aRKHYykv" },
-            { id: 30, title: "Template Avee Player (Lawnd)", videoId: "6JfcEiv9PGA", download1: "https://1024terabox.com/s/12vMS-BpCPzychxsPgvOQTA", download2: "https://4br.me/FobrV2YQIS" },
-            { id: 31, title: "Template Avee Player (Vimerti)", videoId: "uOFN_pqEyJY", download1: "https://1024terabox.com/s/1z9Dup3doXQpJfgTpK2q_VQ", download2: "https://4br.me/0tmiSDn" }
-        ];
-
-        let currentTemplate = null;
-
-        document.getElementById('total-count').textContent = templates.length;
-
-        // ==================== RENDERIZAÇÃO DOS CARDS ====================
-        function renderTemplates(filtered = templates) {
-            const grid = document.getElementById('visualizerGrid');
-            if (!grid) return;
-            grid.innerHTML = '';
-
-            filtered.forEach((tpl, idx) => {
-                const card = document.createElement('div');
-                card.className = 'card';
-                card.style.animationDelay = `${idx * 0.03}s`;
-                card.innerHTML = `
-                    <div class="card-thumbnail" data-id="${tpl.id}">
-                        <img loading="lazy" src="https://img.youtube.com/vi/${tpl.videoId}/hqdefault.jpg" alt="${tpl.title}">
-                        <div class="play-overlay">
-                            <div class="play-btn"><i class="fas fa-play"></i></div>
-                        </div>
-                    </div>
-                    <div class="card-info">
-                        <div class="card-title">${tpl.title}</div>
-                        <div class="card-number">#${tpl.id.toString().padStart(2, '0')}</div>
-                        <div class="download-buttons">
-                            <a href="${tpl.download1}" target="_blank" rel="noopener noreferrer" class="btn-download btn-download-1" onclick="event.stopPropagation()">
-                                <i class="fas fa-download"></i> Download 1
-                            </a>
-                            <a href="${tpl.download2}" target="_blank" rel="noopener noreferrer" class="btn-download btn-download-2" onclick="event.stopPropagation()">
-                                <i class="fas fa-download"></i> Download 2
-                            </a>
-                        </div>
-                    </div>
-                `;
-
-                const thumbnail = card.querySelector('.card-thumbnail');
-                thumbnail.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    openModal(tpl.id);
-                });
-
-                grid.appendChild(card);
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `
-                    <div style="text-align: center; padding: 3rem; grid-column: 1/-1;">
-                        <i class="fas fa-search" style="font-size: 3rem; opacity: 0.5; margin-bottom: 1rem; display: block;"></i>
-                        <p>Nenhum template encontrado.</p>
-                    </div>
-                `;
+        // ==================== COUNTDOWN PARA 15 DIAS ====================
+        function getNextLaunchDate() {
+            let launch = localStorage.getItem('launchDate');
+            if (!launch) {
+                const date = new Date();
+                date.setDate(date.getDate() + 15);
+                launch = date.toISOString();
+                localStorage.setItem('launchDate', launch);
             }
+            return new Date(launch);
         }
 
-        // ==================== FILTRO ====================
-        function filterTemplates() {
-            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = templates.filter(tpl => tpl.title.toLowerCase().includes(searchTerm));
-            renderTemplates(filtered);
+        function updateCountdown() {
+            const target = getNextLaunchDate();
+            const now = new Date();
+            const diff = target - now;
+
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (86400000)) / (3600000));
+            const minutes = Math.floor((diff % 3600000) / 60000);
+            const seconds = Math.floor((diff % 60000) / 1000);
+
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
         }
 
-        // ==================== MODAL - ABERTURA DIRETA NO YOUTUBE ====================
-        function openModal(id) {
-            currentTemplate = templates.find(t => t.id === id);
-            if (!currentTemplate) return;
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
 
-            const modal = document.getElementById('videoModal');
-            const modalTitle = document.getElementById('modalTitle');
-            const youtubeLink = document.getElementById('youtubeWatchLink');
-            const modalButtons = document.getElementById('modalButtons');
+        // ==================== MODAL DE NOTIFICAÇÃO ====================
+        const modal = document.getElementById('notifyModal');
+        const notifyBtn = document.getElementById('notifyBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const confirmNotify = document.getElementById('confirmNotify');
+        const emailInput = document.getElementById('notifyEmail');
 
-            modalTitle.textContent = currentTemplate.title;
-            youtubeLink.href = `https://youtu.be/${currentTemplate.videoId}`;
-
-            modalButtons.innerHTML = `
-                <a href="${currentTemplate.download1}" target="_blank" rel="noopener noreferrer" class="btn-download btn-download-1" style="flex:1; text-align:center;">
-                    <i class="fas fa-download"></i> Download 1
-                </a>
-                <a href="${currentTemplate.download2}" target="_blank" rel="noopener noreferrer" class="btn-download btn-download-2" style="flex:1; text-align:center;">
-                    <i class="fas fa-download"></i> Download 2
-                </a>
-            `;
-
+        function openModalNotificacao() {
             modal.classList.add('open');
             document.body.style.overflow = 'hidden';
         }
 
-        function closeModal() {
-            const modal = document.getElementById('videoModal');
-            if (modal) modal.classList.remove('open');
+        function closeModalNotificacao() {
+            modal.classList.remove('open');
             document.body.style.overflow = '';
         }
 
-        // ==================== TEMA ====================
-        function toggleTheme() {
-            document.body.classList.toggle('light');
-            localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
-        }
+        notifyBtn.addEventListener('click', openModalNotificacao);
+        closeModalBtn.addEventListener('click', closeModalNotificacao);
 
-        if (localStorage.getItem('theme') === 'light') {
-            document.body.classList.add('light');
-        }
-
-        // ==================== EVENTOS ====================
-        const searchInput = document.getElementById('searchInput');
-        if (searchInput) {
-            searchInput.addEventListener('input', filterTemplates);
-        }
-
-        // ==================== INICIALIZAÇÃO ====================
-        renderTemplates();
-
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                const loader = document.getElementById('loader');
-                if (loader) loader.classList.add('hidden');
-            }, 500);
+        confirmNotify.addEventListener('click', () => {
+            const email = emailInput.value.trim();
+            if (email && email.includes('@') && email.includes('.')) {
+                // Salva no localStorage (simulação)
+                let inscritos = JSON.parse(localStorage.getItem('inscritosManutencao') || '[]');
+                if (!inscritos.includes(email)) {
+                    inscritos.push(email);
+                    localStorage.setItem('inscritosManutencao', JSON.stringify(inscritos));
+                }
+                alert('✅ E-mail cadastrado! Avisaremos quando o site voltar.');
+                emailInput.value = '';
+                closeModalNotificacao();
+            } else {
+                alert('⚠️ Por favor, insira um e-mail válido.');
+            }
         });
 
-        // Particles.js
+        // Fechar modal clicando fora
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModalNotificacao();
+        });
+
+        // ==================== PARTICLES.JS ====================
         if (typeof particlesJS !== 'undefined') {
             particlesJS("particles-js", {
                 particles: {
-                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    number: { value: 60, density: { enable: true, value_area: 800 } },
                     color: { value: "#6C63FF" },
                     shape: { type: "circle" },
-                    opacity: { value: 0.3, random: false },
+                    opacity: { value: 0.3, random: true },
                     size: { value: 3, random: true },
-                    line_linked: { enable: true, distance: 150, color: "#6C63FF", opacity: 0.2, width: 1 },
-                    move: { enable: true, speed: 2, direction: "none", random: false, straight: false, out_mode: "out" }
+                    line_linked: { enable: true, distance: 150, color: "#6C63FF", opacity: 0.15, width: 1 },
+                    move: { enable: true, speed: 1.5, direction: "none", random: false, straight: false, out_mode: "out" }
                 },
                 interactivity: {
                     detect_on: "canvas",
                     events: { onhover: { enable: true, mode: "grab" }, onclick: { enable: true, mode: "push" }, resize: true },
-                    modes: { grab: { distance: 140, line_linked: { opacity: 0.5 } } }
+                    modes: { grab: { distance: 140, line_linked: { opacity: 0.4 } } }
                 },
                 retina_detect: true
             });
         }
 
-        // Expor funções globalmente
-        window.closeModal = closeModal;
-        window.toggleTheme = toggleTheme;
+        // Previne clique em links sociais vazios de redirecionar para a própria página
+        document.querySelectorAll('.social-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (link.getAttribute('href') === '#') {
+                    e.preventDefault();
+                    alert('🔜 Em breve, nossas redes oficiais estarão disponíveis!');
+                }
+            });
+        });
     })();
 </script>
 </body>
